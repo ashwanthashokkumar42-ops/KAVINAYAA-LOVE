@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My KAVINAYAA ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+color:white;
+text-align:center;
+overflow:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d,#ff9a9e);
+background-size:400% 400%;
+filter:blur(20px);
+z-index:-1;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.page{
+display:none;
+width:100%;
+height:100vh;
+padding-top:100px;
+box-sizing:border-box;
+}
+
+.active{
+display:block;
+}
+
+h1,h2{
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+max-width:800px;
+margin:auto;
+}
+
+img{
+width:220px;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 0 25px rgba(255,255,255,0.6);
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:20px;
+font-size:18px;
+text-align:center;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+cursor:pointer;
+margin-top:25px;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+.rose{
+position:fixed;
+font-size:22px;
+animation:fallDown 7s linear infinite;
+}
+@keyframes fallDown{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(100vh);}
+}
+
+.cursor{
+display:inline-block;
+width:2px;
+background:white;
+animation:blink 1s infinite;
+}
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0;}
+100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<div class="page active">
+<h1>🔐 Unlock My Heart</h1>
+<input type="password" id="pass" placeholder="Enter Password">
+<br><br>
+<button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<div class="page">
+<h1>Happy Valentine's Day KAVINAYAA ❤️</h1>
+<p>110 Beautiful Days Together 💖</p>
+<img src="main.jpg">
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<div class="page">
+<h2>Our Beginning 💞</h2>
+<p>
+October 28, 2025 — The day our hearts connected.<br><br>
+The ring I placed on her hand is a symbol of my love and my promise to stay with her forever.<br><br>
+You gifting me a rose on my birthday is a memory I will cherish forever.
+</p>
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<div class="page">
+<h2>Our Beautiful Memories 💌</h2>
+<p>
+Every day in school, that small eye contact between us means more than words ever could.<br><br>
+That one special phone call we had is still replaying in my heart.<br><br>
+Our daily evening chats are my favorite part of the day — no matter how tired I am, talking to you gives me peace.<br><br>
+The way you care for me every single day makes me feel truly loved.<br><br>
+And the way you care about my studies, reminding me to focus and grow, shows me how pure your love really is.<br><br>
+With you, even the smallest moments become unforgettable memories ❤️
+</p>
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<div class="page">
+<h2>My Promise 💖</h2>
+<p id="typing"></p>
+<span class="cursor"></span>
+</div>
+
+<script>
+
+let pages=document.querySelectorAll(".page");
+let current=0;
+let effectsStarted=false;
+
+function unlock(){
+let password=document.getElementById("pass").value.trim().toUpperCase();
+
+if(password==="LOVE"){
+document.getElementById("music").play().catch(()=>{});
+startEffects();
+nextPage();
+}else{
+alert("Wrong password ❤️");
+}
+}
+
+function nextPage(){
+pages[current].classList.remove("active");
+current++;
+if(current < pages.length){
+pages[current].classList.add("active");
+}
+if(current===4){
+startTyping();
+}
+}
+
+function startTyping(){
+let text="KAVINAYAA...\n\nYou are my peace, my happiness, my heart.\nEvery day with you feels magical.\nI promise to love you more and more every single day.\n\nForever Yours ❤️";
+let i=0;
+let target=document.getElementById("typing");
+
+function type(){
+if(i<text.length){
+if(text.charAt(i)==="\n"){
+target.innerHTML+="<br>";
+}else{
+target.innerHTML+=text.charAt(i);
+}
+i++;
+setTimeout(type,50);
+}
+}
+type();
+}
+
+function startEffects(){
+if(effectsStarted) return;
+effectsStarted=true;
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},800);
+
+setInterval(()=>{
+let rose=document.createElement("div");
+rose.className="rose";
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*100+"vw";
+document.body.appendChild(rose);
+setTimeout(()=>rose.remove(),7000);
+},1000);
+}
+
+</script>
+
+</body>
+</html>
